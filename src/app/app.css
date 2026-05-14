@@ -1,0 +1,41 @@
+.app-container {
+  display: flex;
+  gap: 48px;
+  padding: 48px 80px 100px;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.content {
+  flex: 2;
+  max-width: 860px;
+}
+
+.form-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 72px;
+}
+
+.form-side app-task-form {
+  width: 100%;
+  max-width: 360px;
+}
+
+@media (max-width: 960px) {
+  .app-container {
+    flex-direction: column;
+    padding: 24px 20px 60px;
+  }
+  .form-side {
+    position: static;
+    width: 100%;
+  }
+  .form-side app-task-form {
+    max-width: 100%;
+  }
+}

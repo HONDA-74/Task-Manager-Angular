@@ -1,0 +1,69 @@
+<div class="list-page">
+  <div class="list-header">
+    <span class="list-label">// task list</span>
+    <h2 class="list-title">Your Tasks</h2>
+    <p class="list-sub">{{ allCount() }} task{{ allCount() !== 1 ? 's' : '' }} total</p>
+  </div>
+
+  <div class="tabs-bar">
+    @for (tab of tabs; track tab.id) {
+      <button class="tab-btn" [class.active]="activeTab() === tab.id" (click)="selectTab(tab.id)">
+        {{ tab.label }}
+        <span class="tab-count">
+          {{
+            tab.id === 'all' ? allCount() : tab.id === 'pending' ? pendingCount() : completedCount()
+          }}
+        </span>
+      </button>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div class="empty-state">
+      <div class="empty-icon">⏳</div>
+      <p class="empty-text">Loading tasks…</p>
+    </div>
+  } @else if (filteredTasks().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">
+        @if (activeTab() === 'pending') {
+          🕒
+        } @else if (activeTab() === 'completed') {
+          ✅
+        } @else {
+          📭
+        }
+      </div>
+      <p class="empty-text">
+        @if (activeTab() === 'pending') {
+          No pending tasks
+        } @else if (activeTab() === 'completed') {
+          No completed tasks
+        } @else {
+          No tasks yet
+        }
+      </p>
+    </div>
+  } @else if (activeTab() === 'all') {
+    <app-all-tasks
+      [tasks]="filteredTasks()"
+      (toggleDone)="onToggle($event)"
+      (deleteTask)="onDelete($event)"
+      (updateTask)="onUpdate($event)"
+    ></app-all-tasks>
+  } @else if (activeTab() === 'pending') {
+    <app-pending-tasks
+      [tasks]="taskService.tasks()"
+      (toggleDone)="onToggle($event)"
+      (deleteTask)="onDelete($event)"
+      (updateTask)="onUpdate($event)"
+    ></app-pending-tasks>
+  } @else {
+    <app-completed-tasks
+      [tasks]="taskService.tasks()"
+      (toggleDone)="onToggle($event)"
+      (deleteTask)="onDelete($event)"
+      (updateTask)="onUpdate($event)"
+    ></app-completed-tasks>
+  }
+</div>

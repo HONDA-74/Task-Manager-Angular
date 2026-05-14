@@ -1,0 +1,279 @@
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+  cursor: default;
+  animation: fadeIn 0.25s ease both;
+}
+
+.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--accent-glow), 2px 2px 0 var(--border-focus);
+  border-color: #2a2a2a;
+}
+
+.card--done {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+.card--done .card-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.card--editing {
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 1px var(--accent-dark), var(--shadow-glow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.priority-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.priority-low {
+  background: rgba(57, 255, 20, 0.08);
+  color: var(--accent);
+  border-color: rgba(57, 255, 20, 0.2);
+}
+
+.priority-medium {
+  background: rgba(245, 158, 11, 0.10);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.priority-high {
+  background: rgba(239, 68, 68, 0.10);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.card-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.card-date::before { content: '📅 '; }
+
+.card-category {
+  background: rgba(57, 255, 20, 0.06);
+  color: var(--accent-dim);
+  border: 1px solid rgba(57, 255, 20, 0.15);
+  padding: 2px 8px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.card:hover .tag {
+  border-color: #2a2a2a;
+  color: var(--text-secondary);
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.card-actions button {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  background: transparent;
+}
+
+.card-actions button:hover {
+  transform: translate(-1px, -1px);
+}
+
+.btn-done {
+  color: var(--accent);
+  border-color: rgba(57, 255, 20, 0.3);
+  flex: 1;
+}
+
+.btn-done:hover {
+  background: var(--accent-dark);
+  box-shadow: 3px 3px 0 var(--accent-glow);
+}
+
+.btn-update {
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.btn-update:hover {
+  background: rgba(245, 158, 11, 0.08);
+  box-shadow: 3px 3px 0 rgba(245, 158, 11, 0.2);
+}
+
+.btn-delete {
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.btn-delete:hover {
+  background: rgba(239, 68, 68, 0.08);
+  box-shadow: 3px 3px 0 rgba(239, 68, 68, 0.2);
+}
+
+.edit-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent-dim);
+  letter-spacing: 0.1em;
+}
+
+.edit-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.edit-group label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.edit-group input,
+.edit-group textarea,
+.edit-group select {
+  background: var(--bg-base);
+  border: 1px solid #1e1e1e;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 7px 10px;
+  outline: none;
+  appearance: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+
+.edit-group textarea {
+  min-height: 60px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.edit-group input:focus,
+.edit-group textarea:focus,
+.edit-group select:focus {
+  border-color: var(--accent);
+}
+
+.edit-row {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-save {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent-dark);
+  color: var(--accent);
+  cursor: pointer;
+  flex: 1;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.btn-save:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--accent-glow);
+}
+
+.btn-cancel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.btn-cancel:hover {
+  color: var(--text-secondary);
+  border-color: #2a2a2a;
+}

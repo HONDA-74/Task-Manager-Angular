@@ -1,0 +1,71 @@
+<nav class="navbar navbar-expand-lg app-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand app-navbar__brand" routerLink="/home">
+      <span class="brand-prefix">///</span> Task Manager
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+      aria-controls="navbarContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon">☰</span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item">
+          <a
+            class="nav-link app-navbar__link"
+            routerLink="/home"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Home</a
+          >
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link app-navbar__link" routerLink="/about" routerLinkActive="active"
+            >About</a
+          >
+        </li>
+
+        @if (auth.isLoggedIn()) {
+          <li class="nav-item">
+            <a class="nav-link app-navbar__link" routerLink="/add" routerLinkActive="active"
+              >Add Task</a
+            >
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link app-navbar__link" routerLink="/list" routerLinkActive="active"
+              >Tasks</a
+            >
+          </li>
+        }
+
+        @if (!auth.isLoggedIn()) {
+          <li class="nav-item">
+            <a class="nav-link app-navbar__link nav-auth-btn" routerLink="/login"> Login </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link app-navbar__link nav-signup-btn" routerLink="/signup"> Sign Up </a>
+          </li>
+        } @else {
+          <li class="nav-item nav-welcome">
+            <span class="nav-welcome-text">
+              // <span class="nav-welcome-email">{{ auth.currentUser()?.email }}</span>
+            </span>
+          </li>
+          <li class="nav-item">
+            <button class="nav-logout-btn" (click)="logout()">Logout</button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,77 @@
+<div class="auth-page">
+  <div class="auth-card">
+
+    <div class="auth-card__header">
+      <span class="auth-card__label">// authenticate</span>
+      <h2 class="auth-card__title">Welcome Back</h2>
+      <p class="auth-card__sub">Sign in to access your workspace</p>
+      <p class="auth-hint">
+        Demo: <code>user&#64;demo.com</code> / <code>password123</code>
+      </p>
+    </div>
+
+    <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" class="auth-form" novalidate>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          ngModel
+          #email="ngModel"
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you&#64;example.com"
+          required
+          pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+          [class.input--error]="email.invalid && email.touched"
+        />
+        @if (email.errors?.['required'] && email.touched) {
+          <span class="field-error">Email is required.</span>
+        }
+        @if (email.errors?.['pattern'] && email.touched) {
+          <span class="field-error">Enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          ngModel
+          #password="ngModel"
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Min. 8 characters"
+          required
+          minlength="8"
+          [class.input--error]="password.invalid && password.touched"
+        />
+        @if (password.errors?.['required'] && password.touched) {
+          <span class="field-error">Password is required.</span>
+        }
+        @if (password.errors?.['minlength'] && password.touched) {
+          <span class="field-error">Password must be at least 8 characters.</span>
+        }
+      </div>
+
+      @if (serverError()) {
+        <div class="auth-error">{{ serverError() }}</div>
+      }
+
+      <button type="submit" class="auth-btn" [disabled]="loginForm.invalid || isLoading()">
+        @if (isLoading()) {
+          <span class="btn-loading">Authenticating…</span>
+        } @else {
+          Sign In →
+        }
+      </button>
+
+    </form>
+
+    <div class="auth-footer">
+      <span>Don't have an account?</span>
+      <a routerLink="/signup" class="auth-link">Create one</a>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="cards">
+  @for (task of filtered; track task.id) {
+    <app-card
+      [task]="task"
+      (deleteTask)="deleteTask.emit($event)"
+      (toggleDone)="toggleDone.emit($event)"
+      (updateTask)="updateTask.emit($event)"
+    ></app-card>
+  }
+</div>

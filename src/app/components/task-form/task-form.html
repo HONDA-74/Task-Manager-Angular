@@ -1,0 +1,105 @@
+<div class="task-form-page">
+  <div class="task-form-wrapper">
+
+    <div class="form-header">
+      <span class="form-label">// new task</span>
+      <h2 class="form-title">Add a Task</h2>
+      <p class="form-sub">Fill in the details below to create a new task.</p>
+    </div>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form" novalidate>
+
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input
+          formControlName="title"
+          type="text"
+          id="title"
+          placeholder="Enter task title"
+          [class.input--error]="f['title'].invalid && (f['title'].touched || submitted())"
+        />
+        @if (f['title'].errors?.['required'] && (f['title'].touched || submitted())) {
+          <span class="field-error">Title is required.</span>
+        }
+        @if (f['title'].errors?.['minlength'] && (f['title'].touched || submitted())) {
+          <span class="field-error">Title must be at least 3 characters.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          formControlName="description"
+          id="description"
+          placeholder="What needs to be done? (min. 10 characters)"
+          [class.input--error]="f['description'].invalid && (f['description'].touched || submitted())"
+        ></textarea>
+        @if (f['description'].errors?.['required'] && (f['description'].touched || submitted())) {
+          <span class="field-error">Description is required.</span>
+        }
+        @if (f['description'].errors?.['minlength'] && (f['description'].touched || submitted())) {
+          <span class="field-error">Description must be at least 10 characters.</span>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="priority">Priority</label>
+          <select formControlName="priority" id="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Due Date</label>
+          <input
+            formControlName="date"
+            type="date"
+            id="date"
+            [class.input--error]="f['date'].invalid && (f['date'].touched || submitted())"
+          />
+          @if (f['date'].errors?.['required'] && (f['date'].touched || submitted())) {
+            <span class="field-error">Due date is required.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select formControlName="category" id="category">
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="study">Study</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tag">Tags</label>
+          <input
+            formControlName="tag"
+            type="text"
+            id="tag"
+            placeholder="urgent, frontend, exam"
+            [class.input--error]="f['tag'].invalid && (f['tag'].touched || submitted())"
+          />
+          @if (f['tag'].errors?.['required'] && (f['tag'].touched || submitted())) {
+            <span class="field-error">At least one tag is required.</span>
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isLoading()">
+        @if (isLoading()) {
+          <span>Adding…</span>
+        } @else {
+          Add Task →
+        }
+      </button>
+
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,82 @@
+@if (!isEditing()) {
+  <div class="card" [class.card--done]="task.completed">
+    <div class="card-header">
+      <h4 class="card-title">{{ task.title }}</h4>
+      <span class="priority-badge" [class]="priorityClass">{{ task.priority }}</span>
+    </div>
+
+    <p class="card-desc">{{ task.description }}</p>
+
+    <div class="card-meta">
+      <span class="card-date">{{ task.date }}</span>
+      <span class="card-category">{{ task.category }}</span>
+    </div>
+
+    @if (tags.length > 0) {
+      <div class="card-tags">
+        @for (tag of tags; track tag) {
+          <span class="tag">#{{ tag }}</span>
+        }
+      </div>
+    }
+
+    <div class="card-actions">
+      <button class="btn-done" (click)="toggleDone.emit(task.id)">
+        {{ task.completed ? '↩ Undo' : '✓ Done' }}
+      </button>
+      <button class="btn-update" (click)="startEdit()">Edit</button>
+      <button class="btn-delete" (click)="deleteTask.emit(task.id)">Delete</button>
+    </div>
+  </div>
+}
+
+@if (isEditing()) {
+  <div class="card card--editing">
+    <div class="edit-label">// editing</div>
+
+    <div class="edit-group">
+      <label>Title</label>
+      <input type="text" [value]="editTitle()" (input)="editTitle.set($any($event.target).value)" name="editTitle" />
+    </div>
+
+    <div class="edit-group">
+      <label>Description</label>
+      <textarea [value]="editDescription()" (input)="editDescription.set($any($event.target).value)" name="editDescription"></textarea>
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-group">
+        <label>Priority</label>
+        <select [value]="editPriority()" (change)="editPriority.set($any($event.target).value)" name="editPriority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="edit-group">
+        <label>Date</label>
+        <input type="date" [value]="editDate()" (input)="editDate.set($any($event.target).value)" name="editDate" />
+      </div>
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-group">
+        <label>Category</label>
+        <select [value]="editCategory()" (change)="editCategory.set($any($event.target).value)" name="editCategory">
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="study">Study</option>
+        </select>
+      </div>
+      <div class="edit-group">
+        <label>Tags</label>
+        <input type="text" [value]="editTag()" (input)="editTag.set($any($event.target).value)" name="editTag" />
+      </div>
+    </div>
+
+    <div class="edit-actions">
+      <button class="btn-save" (click)="saveEdit()">Save</button>
+      <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </div>
+}

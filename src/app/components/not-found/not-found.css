@@ -1,0 +1,39 @@
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--bg-base);
+}
+.not-found__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+.not-found__code {
+  font-size: 120px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  opacity: 0.15;
+}
+.not-found__msg {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.not-found__link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-top: 8px;
+  transition: text-shadow 0.2s;
+}
+.not-found__link:hover {
+  text-shadow: 0 0 8px var(--accent-glow);
+}

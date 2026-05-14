@@ -1,0 +1,50 @@
+<div class="about-page">
+
+
+  <section class="about-hero">
+    <div class="about-hero__inner">
+      <span class="section-label">// about this project</span>
+      <h1 class="about-title">Task Manager</h1>
+      <p class="about-lead">
+        A modern Angular task management application built with best practices —
+        zoneless change detection, lazy loading, signal-based auth, and clean component architecture.
+      </p>
+    </div>
+    <div class="hero-deco" aria-hidden="true">
+      <span class="deco-line">——————————————</span>
+      <span class="deco-text">v2.0.0</span>
+    </div>
+  </section>
+
+
+  <section class="features-section">
+    <div class="features-grid">
+      @for (f of features; track f.title) {
+        <div class="feature-card">
+          <span class="feature-icon">{{ f.icon }}</span>
+          <h3 class="feature-title">{{ f.title }}</h3>
+          <p class="feature-desc">{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+
+  <section class="stack-section">
+    <span class="section-label">// tech stack</span>
+    <div class="stack-pills">
+      @for (item of stack; track item) {
+        <span class="stack-pill">{{ item }}</span>
+      }
+    </div>
+  </section>
+
+
+  <section class="about-footer-note">
+    <p class="footer-note-text">
+      Built as a learning project to explore Angular routing patterns,
+      guards, lazy loading, and reactive state management.
+    </p>
+  </section>
+
+</div>

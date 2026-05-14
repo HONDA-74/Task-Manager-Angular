@@ -1,0 +1,9 @@
+<div class="toast-wrapper">
+  @for (n of notify.notifications(); track n.id) {
+    <div class="toast-item toast-item--visible" [class]="toastClass(n.type)">
+      <span class="toast-icon">{{ iconFor(n.type) }}</span>
+      <span class="toast-message">{{ n.message }}</span>
+      <button class="toast-close" (click)="dismiss(n.id)">✕</button>
+    </div>
+  }
+</div>

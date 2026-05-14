@@ -1,0 +1,22 @@
+.footer {
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding: 20px 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer p {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.footer-accent {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}

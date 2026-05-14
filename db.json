@@ -1,0 +1,46 @@
+{
+  "users": [
+    {
+      "id": "1a",
+      "name": "Demo User",
+      "email": "user@demo.com",
+      "password": "password123"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "101",
+      "userId": "1a",
+      "title": "Refactor Angular Routing",
+      "description": "Update app routes to use lazy loading and guards for all protected pages.",
+      "priority": "high",
+      "date": "2026-04-25",
+      "category": "work",
+      "tag": "angular, routing, refactor",
+      "completed": false
+    },
+    {
+      "id": "102",
+      "userId": "1a",
+      "title": "Implement Auth Guards",
+      "description": "Add canActivate guards to protect task routes and guest-only routes.",
+      "priority": "high",
+      "date": "2026-04-23",
+      "category": "work",
+      "tag": "auth, guards, security",
+      "completed": true
+    },
+    {
+      "id": "103",
+      "userId": "1a",
+      "title": "Study Angular Signals",
+      "description": "Deep-dive into Angular signals, computed values, and effects for reactive state management.",
+      "priority": "medium",
+      "date": "2026-05-01",
+      "category": "study",
+      "tag": "angular, signals, learning",
+      "completed": false
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
