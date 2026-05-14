@@ -1,4 +1,3 @@
-````md
 # 🚀 Angular Task Manager
 
 A modern and scalable Task Management application built with Angular using modern Angular architecture and best practices.
