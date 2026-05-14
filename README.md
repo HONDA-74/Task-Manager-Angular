@@ -1,62 +1,227 @@
-# ZonelessTaskManager
+````md
+# 🚀 Angular Task Manager
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+A modern and scalable Task Management application built with Angular using modern Angular architecture and best practices.
 
-# Drive Link
-https://drive.google.com/drive/folders/17pRvkHoypJ3Y_JYoyUVCs4NHe0lSPeHQ?usp=sharing
+---
 
-## Development server
+# 📌 About The Project
 
-To start a local development server, run:
+Angular Task Manager is a modern web application designed to help users organize and manage their tasks efficiently through a clean and interactive user experience.
+
+This project focuses on applying modern Angular development concepts and frontend architecture practices while building a real-world application.
+
+The application includes authentication, task management, route protection, notifications, filtering, responsive UI, and advanced Angular features like Signals and Lazy Loading.
+
+Built during my Angular learning journey at ITI.
+
+---
+
+# ✨ Features
+
+## 🔐 Authentication System
+- User Login & Signup
+- Route Guards for protected pages
+- Guest Guards for authentication pages
+- Local Storage session handling
+
+## 📝 Task Management
+- Add new tasks
+- Update existing tasks
+- Delete tasks
+- Mark tasks as completed
+- Undo completed tasks
+
+## 📂 Task Filtering
+- View All Tasks
+- View Pending Tasks
+- View Completed Tasks
+
+## ⚡ Modern Angular Features
+- Angular Signals
+- Zoneless Architecture
+- Lazy Loaded Routes
+- Standalone Components
+- Reactive State Handling
+
+## 🔔 Notification System
+- Success Notifications
+- Error Notifications
+- Warning Notifications
+- Info Toast Messages
+
+## 🎨 UI & UX
+- Responsive Design
+- Modern Cyberpunk-inspired UI
+- Smooth animations and transitions
+- Interactive cards and forms
+
+---
+
+# 🛠️ Tech Stack
+
+| Technology | Purpose |
+|------------|----------|
+| Angular 18+ | Frontend Framework |
+| TypeScript | Application Logic |
+| Angular Signals | Reactive State |
+| RxJS | Async Operations |
+| Angular Router | Routing |
+| Reactive Forms | Form Handling |
+| JSON Server | Mock Backend |
+| CSS3 | Styling |
+
+---
+
+# 📂 Project Structure
+
+```bash
+src/
+│
+├── app/
+│   ├── components/
+│   │   ├── about/
+│   │   ├── home/
+│   │   ├── login/
+│   │   ├── signup/
+│   │   ├── list/
+│   │   ├── card/
+│   │   ├── notification/
+│   │   └── layout/
+│   │
+│   ├── guards/
+│   │   ├── auth-guard
+│   │   └── guest-guard
+│   │
+│   ├── services/
+│   │   ├── auth.service
+│   │   ├── task.service
+│   │   └── notification.service
+│   │
+│   ├── types/
+│   └── app.routes.ts
+│
+└── assets/
+````
+
+---
+
+# ⚙️ Installation & Setup
+
+## 1️⃣ Clone The Repository
+
+```bash
+git clone YOUR_REPOSITORY_LINK
+```
+
+---
+
+## 2️⃣ Navigate To Project Folder
+
+```bash
+cd angular-task-manager
+```
+
+---
+
+## 3️⃣ Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 4️⃣ Run JSON Server
+
+```bash
+npx json-server db.json
+```
+
+---
+
+## 5️⃣ Start Angular Development Server
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+# ▶️ Run The Project
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open your browser and navigate to:
 
 ```bash
-ng generate --help
+http://localhost:4200
 ```
 
-## Building
+---
 
-To build the project run:
+# 🔑 Demo Credentials
 
 ```bash
-ng build
+Email: user@demo.com
+Password: password123
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+# 🎥 Project Demo
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 📹 Watch The Project Running
+
+> Google Drive Demo Video:
 
 ```bash
-ng test
+https://drive.google.com/drive/folders/17pRvkHoypJ3Y_JYoyUVCs4NHe0lSPeHQ?usp=sharing
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+# 🧠 What I Learned
 
-```bash
-ng e2e
+Through this project I practiced and improved my skills in:
+
+* Building scalable Angular applications
+* Using Angular Signals
+* Working with Lazy Loading
+* Creating Route Guards
+* Form Validation
+* Component Communication
+* State Management
+* API Integration
+* Clean UI Architecture
+* Handling CRUD Operations
+* Writing reusable components
+
+---
+
+# 🚀 Future Improvements
+
+* Backend Integration with Node.js & MongoDB
+* JWT Authentication
+* Drag & Drop Tasks
+* Dark / Light Mode
+* Search & Filtering
+* User Profiles
+* Real Database Integration
+
+---
+
+# 👨‍💻 Author
+
+## Mohanad Tarek
+
+Computer Science Graduate & Backend Developer
+Currently learning and building modern web applications using Angular and modern frontend technologies.
+
+---
+
+# ⭐ Support
+
+If you like this project, feel free to give it a ⭐ on GitHub.
+
+```
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
